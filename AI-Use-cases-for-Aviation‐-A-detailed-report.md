@@ -8,163 +8,226 @@ Assists pilots with visual cues for landing, enhancing situational awareness dur
 
 ML Models/Strategy:
 
-Convolutional Neural Networks (CNNs): For processing visual inputs (e.g., camera feeds) to detect runway features, obstacles, or alignment cues. Supervised learning with labeled images for training.
+Convolutional Neural Networks (CNNs): For processing visual inputs to detect runway features, obstacles, or alignment cues.
+
 Object Detection Models (e.g., YOLO, SSD): To identify critical landing markers or hazards in real-time.
-Attention Mechanisms: To prioritize relevant visual regions (e.g., runway edges) during approach.
-Data Augmentation: To handle varying weather, lighting, and runway conditions, ensuring robustness within the operational design domain (ODD).
+
+Attention Mechanisms: To prioritize relevant visual regions (e.g., runway edges).
+
+Data Augmentation: To handle varying weather, lighting, and runway conditions.
+
 Pilot Assistance – Radio Frequency Suggestion
 Description:
 Suggests optimal radio frequencies to pilots, reducing workload by automating communication channel selection.
 
 ML Models/Strategy:
 
-Recurrent Neural Networks (RNNs) or Transformers: For sequence modeling of communication patterns, predicting frequencies based on flight phase, location, and ATC interactions.
-Supervised Learning: Trained on historical communication logs with labeled frequency assignments.
-Reinforcement Learning (optional, future): To optimize suggestions by learning from pilot feedback, though currently out of scope per EASA guidelines.
-Feature Engineering: Incorporate contextual data like airspace, traffic density, and weather.
+Recurrent Neural Networks (RNNs) or Transformers: For sequence modeling of communication patterns.
+
+Supervised Learning: Trained on historical communication logs.
+
+Reinforcement Learning (future): Learn from pilot feedback (future scope).
+
+Feature Engineering: Use context like airspace, traffic, and weather.
+
 Auto-Taxi System (with Boeing)
 Description:
-Autonomous taxiing of aircraft on the ground, supporting pilots with navigation and collision avoidance.
+Autonomous taxiing of aircraft, supporting pilots with navigation and collision avoidance.
 
 ML Models/Strategy:
 
-Deep Reinforcement Learning (DRL): For path planning and collision avoidance, simulating taxiway navigation in a controlled environment (offline learning due to EASA scope).
-CNNs with Sensor Fusion: Process inputs from cameras, LIDAR, and radar to detect obstacles and taxiway boundaries.
-Graph Neural Networks (GNNs): Model airport layouts as graphs for optimal routing.
-Supervised Learning: Pre-train models on annotated taxiing scenarios to ensure safety and compliance.
+Deep Reinforcement Learning (DRL): For path planning and collision avoidance.
+
+CNNs with Sensor Fusion: Use cameras, LIDAR, and radar.
+
+Graph Neural Networks (GNNs): Model airport layouts as graphs.
+
+Supervised Learning: Pre-train on annotated taxi scenarios.
+
 Pilot AI Teaming – Proxima Virtual Use Case
 Description:
-Supports human-AI collaboration for flight management tasks, such as dynamic task allocation during flight profile management.
+Supports human-AI collaboration for dynamic task allocation during flight.
 
 ML Models/Strategy:
 
-Multi-Agent Systems with ML: Use collaborative models (e.g., LSTMs or Transformers) to predict and allocate tasks between pilot and AI based on workload and flight context.
-Supervised Learning: Train on historical flight data with task allocation labels.
-Explainable AI (XAI): Implement techniques like SHAP or LIME to provide transparent task recommendations, aligning with human-AI teaming requirements.
-Context-Aware Models: Incorporate real-time flight parameters (e.g., altitude, speed) for dynamic decision-making.
-2. Air Traffic Management/Air Navigation Services (ATM/ANS)
+Multi-Agent Systems with ML: Predict and allocate tasks using LSTMs/Transformers.
+
+Supervised Learning: Trained on historical task data.
+
+Explainable AI (XAI): Use SHAP or LIME for transparency.
+
+Context-Aware Models: Incorporate real-time flight parameters.
+
+2. Air Traffic Management / Air Navigation Services (ATM/ANS)
 AI-Based Augmented 4D Trajectory Prediction
 Description:
-Predicts climb and descent rates to enhance 4D trajectory accuracy, improving air traffic control efficiency.
+Predicts climb and descent rates to improve 4D trajectory accuracy.
 
 ML Models/Strategy:
 
-Long Short-Term Memory (LSTM) Networks: For time-series prediction of aircraft trajectories based on historical and real-time flight data.
-Supervised Learning: Train on labeled trajectory datasets with climb/descent rates.
-Ensemble Methods: Combine multiple models (e.g., LSTMs and Random Forests) to improve prediction accuracy.
-Uncertainty Quantification: Use Bayesian Neural Networks to estimate prediction confidence, ensuring robustness.
+LSTM Networks: For time-series prediction of trajectories.
+
+Supervised Learning: Trained on labeled trajectory datasets.
+
+Ensemble Methods: Combine LSTMs, Random Forests, etc.
+
+Uncertainty Quantification: Use Bayesian Neural Networks.
+
 Time-Based Separation (TBS) and Optimized Runway Delivery (ORD)
 Description:
-Optimizes runway usage by predicting aircraft separation times, increasing throughput and safety.
+Predicts aircraft separation times to optimize runway throughput.
 
 ML Models/Strategy:
 
-Temporal Convolutional Networks (TCNs): For forecasting separation times based on time-series data like aircraft positions and weather.
-Supervised Learning: Train on historical landing data with separation time labels.
-Gaussian Processes: To model uncertainty in predictions due to wind or traffic variability.
-Real-Time Inference: Optimize models for low-latency predictions to support ATC decisions.
+Temporal Convolutional Networks (TCNs): For forecasting separation times.
+
+Supervised Learning: Trained on historical landing data.
+
+Gaussian Processes: Handle uncertainty due to variability.
+
+Real-Time Inference: Optimized for low-latency predictions.
+
 3. Aircraft Production and Maintenance
 Controlling Corrosion by Usage-Driven Inspections
 Description:
-Analyzes usage data to schedule corrosion inspections, optimizing maintenance planning.
+Analyzes usage data to optimize inspection schedules.
 
 ML Models/Strategy:
 
-Random Forests or Gradient Boosting Machines (GBMs): For predicting corrosion likelihood based on usage patterns (e.g., flight hours, environmental exposure).
-Supervised Learning: Train on historical maintenance records with corrosion outcomes.
-Time-Series Analysis: Use ARIMA or LSTMs to model temporal trends in corrosion risk.
-Feature Selection: Focus on key variables like material type, humidity, and flight cycles.
+Random Forests / GBMs: Predict corrosion likelihood from usage data.
+
+Supervised Learning: Trained on maintenance records.
+
+Time-Series Analysis: Use ARIMA or LSTMs.
+
+Feature Selection: Focus on environment, material, and cycles.
+
 Damage Detection in Images (X-Ray, Ultrasonic, Thermography)
 Description:
-Uses computer vision to detect structural damage in aircraft components, improving inspection accuracy and efficiency.
+Uses vision models to detect structural damage.
 
 ML Models/Strategy:
 
-CNNs (e.g., ResNet, U-Net): For image segmentation and classification of damage types in X-ray, ultrasonic, or thermographic images.
-Supervised Learning: Train on labeled datasets of damaged and undamaged components.
-Transfer Learning: Fine-tune pre-trained models to adapt to specific imaging modalities.
-Anomaly Detection: Use autoencoders for unsupervised learning to identify rare damage patterns.
+CNNs (e.g., ResNet, U-Net): For segmentation and classification.
+
+Supervised Learning: Trained on labeled damage datasets.
+
+Transfer Learning: Adapt pre-trained models.
+
+Anomaly Detection: Use autoencoders for rare patterns.
+
 4. Training / Flight Simulation Training Devices (FSTD)
 Assessment of Training Performance
 Description:
-Evaluates trainee performance in simulators, providing feedback to enhance training effectiveness.
+Evaluates simulator performance and provides feedback.
 
 ML Models/Strategy:
 
-Feedforward Neural Networks or XGBoost: For classifying trainee performance metrics (e.g., reaction time, accuracy) against benchmarks.
-Supervised Learning: Train on labeled simulator data with performance scores.
-Clustering (Unsupervised Learning): Group trainees by skill level using k-means or DBSCAN to tailor feedback.
-Natural Language Processing (NLP): Analyze verbal responses or debriefs for qualitative feedback using BERT-based models.
+Feedforward NNs or XGBoost: For classifying trainee metrics.
+
+Supervised Learning: Trained on labeled simulator data.
+
+Clustering: Use k-means/DBSCAN for grouping trainees.
+
+NLP: Analyze verbal debriefs using BERT models.
+
 5. Aerodromes
 Detection of Foreign Object Debris (FOD) on Runway
 Description:
-Uses image processing to identify debris, reducing runway hazards.
+Uses image recognition to identify runway debris.
 
 ML Models/Strategy:
 
-CNNs with Object Detection (e.g., Faster R-CNN): Detect and classify FOD in real-time camera feeds.
-Supervised Learning: Train on labeled images of debris types (e.g., tools, stones).
-Data Augmentation: Simulate diverse lighting and weather conditions to ensure robustness.
-Anomaly Detection: Use variational autoencoders to flag unusual objects not in the training data.
+CNNs with Object Detection (e.g., Faster R-CNN): For FOD detection.
+
+Supervised Learning: Trained on labeled debris images.
+
+Data Augmentation: For diverse conditions.
+
+Anomaly Detection: Use variational autoencoders.
+
 Avian Radars
 Description:
-Detects bird activity near aerodromes, mitigating bird strike risks.
+Detects birds to mitigate bird strike risk.
 
 ML Models/Strategy:
 
-Radar Signal Processing with CNNs: Classify radar signatures to distinguish birds from other objects.
-Supervised Learning: Train on labeled radar data with bird activity annotations.
-Time-Series Models (e.g., LSTMs): Predict bird movement patterns for real-time alerts.
-Ensemble Learning: Combine radar and visual data models for improved detection accuracy.
+Radar Signal Processing with CNNs: For bird classification.
+
+Supervised Learning: Trained on radar data.
+
+Time-Series Models (e.g., LSTMs): Predict bird movement.
+
+Ensemble Learning: Combine radar and vision data.
+
 UAS Detection Systems
 Description:
-Identifies unauthorized unmanned aircraft systems (drones) around aerodromes, enhancing security.
+Detects unauthorized drones around aerodromes.
 
 ML Models/Strategy:
 
-CNNs for Visual Detection: Identify drones in camera feeds using models like YOLO.
-RF Signal Analysis with ML: Use SVMs or neural networks to detect drone communication signals.
-Supervised Learning: Train on labeled datasets of drone signatures (visual and RF).
-Multi-Modal Fusion: Integrate visual, radar, and RF data for robust detection.
+CNNs (e.g., YOLO): For visual drone detection.
+
+RF Signal Analysis: Use SVMs or NNs for RF signal detection.
+
+Supervised Learning: Labeled drone signature data.
+
+Multi-Modal Fusion: Combine visual, radar, and RF inputs.
+
 6. Environmental Protection
 Engine Thrust and Flight Emissions Estimation
 Description:
-Estimates engine thrust and emissions to optimize fuel efficiency and reduce environmental impact.
+Estimates thrust and emissions to optimize fuel efficiency.
 
 ML Models/Strategy:
 
-Regression Models (e.g., XGBoost, Neural Networks): Predict thrust and emissions based on flight parameters.
-Supervised Learning: Train on historical flight and engine performance data.
-Time-Series Forecasting: Use LSTMs to model emissions trends during flight phases.
-Feature Engineering: Include variables like altitude, speed, and engine type.
+Regression Models (e.g., XGBoost, NNs): Predict emissions from flight parameters.
+
+Supervised Learning: Historical engine data.
+
+Time-Series Forecasting: Use LSTMs.
+
+Feature Engineering: Use variables like altitude, speed, etc.
+
 7. Safety Management
 Quality Management of the European Central Repository (ECR)
 Description:
-Improves data quality in safety occurrence reports, enhancing analysis accuracy.
+Enhances safety report data quality.
 
 ML Models/Strategy:
 
-NLP Models (e.g., BERT, spaCy): Clean and standardize text in reports, detecting inconsistencies.
-Supervised Learning: Train on labeled datasets of high- and low-quality reports.
-Clustering: Group similar reports using k-means for deduplication.
-Anomaly Detection: Use isolation forests to flag erroneous entries.
+NLP Models (e.g., BERT, spaCy): Clean and standardize text.
+
+Supervised Learning: Quality-labeled report data.
+
+Clustering: Deduplicate similar reports.
+
+Anomaly Detection: Use isolation forests.
+
 Support to Automatic Safety Report Data Capture
 Description:
-Automates extraction and processing of safety report data, streamlining reporting.
+Automates extraction of structured data from reports.
 
 ML Models/Strategy:
 
-NLP with Named Entity Recognition (NER): Extract key entities (e.g., location, event type) from unstructured reports using BERT-based models.
-Supervised Learning: Train on annotated reports with extracted fields.
-Text Classification: Categorize report severity or type using logistic regression or Transformers.
-Active Learning: Iteratively refine models with human feedback on uncertain extractions.
+NLP with NER: Extract key entities from text.
+
+Supervised Learning: Trained on annotated reports.
+
+Text Classification: Categorize severity or event type.
+
+Active Learning: Human-in-the-loop refinement.
+
 Support to Automatic Risk Classification
 Description:
-Classifies risks in safety reports, aiding prioritization and mitigation.
+Classifies risk levels in safety reports.
 
 ML Models/Strategy:
 
-Text Classification with Transformers: Classify risk levels (e.g., low, medium, high) using pre-trained models like RoBERTa.
-Supervised Learning: Train on labeled reports with risk classifications.
-Feature Extraction: Use TF-IDF or word embeddings to capture report context.
-Explainable AI: Apply SHAP to justify risk classifications, ensuring transparency.
+Text Classification (e.g., RoBERTa): For risk classification.
+
+Supervised Learning: Labeled risk datasets.
+
+Feature Extraction: TF-IDF or embeddings.
+
+Explainable AI: Use SHAP for transparent decisions.
