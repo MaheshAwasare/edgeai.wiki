@@ -1,6 +1,6 @@
 # ML Use Cases and Suggested Models/Strategies in Aviation
 
-This article outlines various applications of Machine Learning (ML) across different domains of the aviation industry, along with suggested models and strategies for their implementation.
+This article is based on the EASA concept paper guidance for ML applications. I tried summarsing the apps and AI approach we can take to solve this.
 
 ---
 
